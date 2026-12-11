@@ -1,5 +1,5 @@
 {
-  "fecha_ecuador": "2026-12-10T22:26:35-05:00",
+  "fecha_ecuador": "2026-12-10T22:36:04-05:00",
   "python": "3.12.16",
   "sistema": "Windows",
   "pruebas": 74,
@@ -15,8 +15,8 @@
   "rendimiento": {
     "transacciones": 500,
     "ids_unicos": 500,
-    "tiempo_total_s": 0.008336999999301042,
-    "promedio_ms": 0.016673999998602085,
+    "tiempo_total_s": 0.0054602999953203835,
+    "promedio_ms": 0.010920599990640767,
     "umbral_docente_ms": 1.0,
     "cumple_umbral": true,
     "saldo_conservado": true,

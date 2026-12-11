@@ -1,79 +1,97 @@
-# ECO-Pay | Pruebas de sistema
+# ECO-Pay - Taller 015
 
-Taller de Ingeniería de Software II (COM345), Universidad ECOTEC.
-Entrega mediante **este repositorio de GitHub**, con notebook ejecutado, código y evidencias.
+Ingeniería de Software II (COM345), Universidad ECOTEC.
 
-## Empezar por el notebook
+Este programa simula un pago entre dos cuentas. Revisa los datos y el saldo antes
+de hacer la transferencia. El trabajo parte del
+[código de Colab de la guía](https://colab.research.google.com/drive/15lnU90d4ywcpaonPIfbPW-c8oSKN8VK2?usp=sharing).
 
-Abrir **[ECO_Pay_Taller.ipynb](ECO_Pay_Taller.ipynb)**. Incluye las cuatro actividades,
-código, salidas reales, informe y respuestas para la defensa oral.
-En Colab: Archivo → Abrir notebook → GitHub → pegar la URL de este repositorio.
-Después elegir Entorno de ejecución → Ejecutar todas. El notebook crea los módulos
-en una subcarpeta `eco_pay_taller` y no necesita clonar el repositorio.
+## Notebook
 
-## Ejecutar localmente
+El taller está en [ECO_Pay_Taller.ipynb](ECO_Pay_Taller.ipynb), con las cuatro
+actividades, las pruebas ejecutadas y las tres preguntas respondidas al final.
 
-Requiere Python 3.10 o superior. Desde la carpeta del proyecto:
+Para volver a ejecutarlo en Colab:
+
+1. Ir a **Archivo → Abrir notebook → GitHub** y pegar el enlace de este repositorio.
+2. Seleccionar `ECO_Pay_Taller.ipynb`.
+3. Elegir **Entorno de ejecución → Ejecutar todas**.
+
+El notebook crea los archivos en la carpeta `eco_pay_taller`.
+
+## Ejecutar desde Python
+
+Con Python 3.10 o superior, abrir una terminal en la carpeta del proyecto:
 
 ```bash
 python -m pip install -r requirements.txt
 python ejecutar_suite.py
 ```
 
-El comando ejecuta todas las pruebas y actualiza `evidencias/` e `INFORME_CALIDAD.md`.
-Para ejecutar solamente los tests: `python -m pytest -v -s`.
-Para probar la entrada de usuario: `python interfaz.py`.
-Datos de ejemplo: monto `50.00`, origen `CTA-001`, destino `CTA-002`, código `CODIGO_ECO2026`.
+El segundo comando ejecuta todas las pruebas y guarda el informe y los resultados.
+Para probar un pago por teclado se puede usar `python interfaz.py`.
 
-## Correspondencia con la guía
+Ejemplo: monto `50.00`, origen `CTA-001`, destino `CTA-002` y código `CODIGO_ECO2026`.
+El origen empieza con $500 y el destino con $50. Después del pago quedan con $450
+y $100, respectivamente.
 
-| Actividad | Implementación |
+## Archivos
+
+| Archivo | Para qué sirve |
 |---|---|
-| 1. Código y versiones | `eco_pay.py`, `base_datos.py`, `validaciones.py`, `.gitignore`, historial Git |
-| 2. Unitarias e integración | `test_unitario.py`, `test_integracion.py`, aislamiento en `conftest.py` |
-| 3. Funcionales y rendimiento | `interfaz.py`, `test_funcional.py`, `rendimiento.py`, `test_rendimiento.py` |
-| 4. Seguridad y reporte | `test_verificacion.py`, `test_seguridad.py`, `INFORME_CALIDAD.md`, `evidencias/` |
+| `eco_pay.py` | Procesa el pago y devuelve la respuesta. |
+| `validaciones.py` | Revisa el monto y el formato de las cuentas. |
+| `base_datos.py` | Guarda los saldos en un diccionario y realiza la transferencia. |
+| `interfaz.py` | Recibe los datos y muestra si el pago fue aprobado o rechazado. |
+| `test_*.py` | Pruebas unitarias, de integración, funcionales, rendimiento y seguridad. |
+| `conftest.py` | Reinicia los saldos para que las pruebas no dependan unas de otras. |
+| `ejecutar_suite.py` | Ejecuta las pruebas y genera el informe. |
 
-## Cómo se adaptó el código docente
+## Cambios al ejemplo de la guía
 
-Fuente: [Colab proporcionado en la guía](https://colab.research.google.com/drive/15lnU90d4ywcpaonPIfbPW-c8oSKN8VK2?usp=sharing).
-Se conserva la organización por actividades, pytest, código de verificación,
-límite de 10000, cuentas de ejemplo, carga de 500 operaciones y objetivo de 1 ms.
-El PDF pide una cuenta destino, mientras el Colab usa el tercer argumento para el código.
-Para incluir ambas condiciones sin ambigüedad, la versión entregada usa:
+El PDF pide una cuenta de destino, pero el Colab usa ese argumento para el código
+de validación. Por eso la llamada quedó así:
 
 ```python
 procesar_pago(50, "CTA-001", "CTA-002", codigo_validacion="CODIGO_ECO2026")
 ```
 
-Las llamadas y pruebas del ejemplo se actualizaron a esta firma. Se mantiene la clave
-`cuenta` de la respuesta original y se agregan destino y saldos. El rango monetario
-es `0 < monto <= 10000`, con hasta dos decimales; se permite 0.01, coherente con la
-condición del código base y la regla de monto positivo del PDF.
+Se mantuvo el código del taller y el límite de $10.000. También se agregó la
+comprobación del saldo antes de aprobar el pago. Los montos usan `Decimal` para
+evitar errores de precisión y cada transacción recibe un UUID.
 
-La función ahora consulta y actualiza ambos saldos antes de devolver APROBADO.
-Se usa dinero decimal y UUID para los identificadores. Las cuentas válidas tienen
-formato `CTA-001` o `CTA-001-TEST` y deben existir en la base simulada.
+Las cuentas deben existir y tener formato `CTA-001` o `CTA-001-TEST`. Los montos
+permitidos van de $0,01 a $10.000, con hasta dos decimales.
 
-## Resultados y alcance
+## Resultados
 
-Consultar el [informe de calidad](INFORME_CALIDAD.md) y las [evidencias](evidencias/).
-Las pruebas de seguridad usan la alternativa dinámica autorizada en la guía.
-El umbral de rendimiento es el del Colab; puede variar según el equipo.
-Es un ejercicio en memoria, sin servicio web ni procesamiento de dinero real.
+La suite tiene **74 pruebas**. Los resultados de la ejecución están en el
+[informe de calidad](INFORME_CALIDAD.md) y en la carpeta [evidencias](evidencias/).
+La prueba de rendimiento hace 500 transferencias y compara el promedio con el
+límite de 1 ms del Colab.
+
+Para seguridad se usaron pruebas de entradas maliciosas, una de las opciones del
+PDF. El programa es una simulación: los saldos se guardan en memoria y el código
+de verificación es el valor público del taller.
 
 ## Defensa oral
 
-1. **¿Por qué aislar pruebas unitarias e integración?** Las unitarias sustituyen la
-   base de datos con un mock para comprobar reglas y respuestas de una función.
-   Las de integración usan los módulos reales y comprueban cambios de saldo. Así
-   podemos localizar si un fallo está en la lógica aislada o en la interacción.
-   Reiniciar los saldos evita que una prueba dependa del orden de las anteriores.
-2. **¿Qué indica superar 1 ms por transacción?** Incumple el objetivo del ejemplo
-   en esa ejecución. Se debe revisar la lógica, el costo de validación y el estado
-   del equipo, repetir bajo condiciones comparables y medir antes de optimizar.
-   Por sí solo no prueba un defecto funcional ni predice el rendimiento en red.
-3. **¿Qué aporta subir los tests a GitHub?** Conserva el historial junto al código,
-   permite reproducir resultados, revisar cambios y detectar regresiones. También
-   permite incorporar integración continua; publicar pruebas por sí solo no las
-   ejecuta automáticamente.
+1. **¿Por qué es necesario aislar las pruebas unitarias de las de integración?**
+
+   Porque revisan cosas diferentes. Las unitarias prueban la función de pago
+   usando un reemplazo de la base de datos, llamado mock. Las de integración
+   comprueban que el pago y la base de datos funcionen juntos. Separarlas ayuda
+   a encontrar dónde está el error. Además, cada prueba empieza con los mismos
+   saldos para que una no afecte a la siguiente.
+
+2. **¿Qué indica si el promedio supera 1 ms por transacción?**
+
+   Que no se cumplió el tiempo esperado en el ejercicio. Habría que revisar el
+   código y repetir la medición, porque también influye la carga del equipo.
+   Un pago puede dar el resultado correcto y aun así tardar más de lo esperado.
+
+3. **¿Qué beneficio aporta subir los tests a GitHub?**
+
+   Permite guardar las pruebas junto con el código y su historial de cambios.
+   Así otra persona puede ejecutarlas y revisar los resultados. También sirven
+   para comprobar que un cambio nuevo no dañe algo que antes funcionaba.

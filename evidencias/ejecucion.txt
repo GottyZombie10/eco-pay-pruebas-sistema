@@ -19,7 +19,7 @@ test_integracion.py::test_pago_con_saldo_exacto PASSED
 test_integracion.py::test_precision_decimal PASSED
 test_integracion.py::test_base_datos_rechaza_debito_negativo PASSED
 test_rendimiento.py::test_rendimiento_carga 
-CARGA_RESULTADO={"transacciones": 500, "ids_unicos": 500, "tiempo_total_s": 0.008336999999301042, "promedio_ms": 0.016673999998602085, "umbral_docente_ms": 1.0, "cumple_umbral": true, "saldo_conservado": true, "saldos_finales_correctos": true}
+CARGA_RESULTADO={"transacciones": 500, "ids_unicos": 500, "tiempo_total_s": 0.0054602999953203835, "promedio_ms": 0.010920599990640767, "umbral_docente_ms": 1.0, "cumple_umbral": true, "saldo_conservado": true, "saldos_finales_correctos": true}
 PASSED
 test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[monto-' OR '1'='1] PASSED
 test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[monto-CTA-001'; DROP TABLE cuentas;--] PASSED

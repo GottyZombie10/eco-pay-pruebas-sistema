@@ -45,17 +45,17 @@ def main():
     filas = "\n".join(f"| `{nombre}.py` | {cantidad} | Aprobadas |" for nombre, cantidad in sorted(categorias.items()))
     reporte = f'''# Informe de calidad y defectos - ECO-Pay
 
-## Objetivo y alcance
+## Objetivo
 
-Validar el módulo de pagos del taller de Ingeniería de Software II de ECOTEC:
-reglas de negocio, integración de saldos, flujo funcional, carga y entradas maliciosas.
-Se ejecuta una simulación local en memoria, sin API HTTP, servidor ni base persistente.
+Comprobar que ECO-Pay procese los pagos válidos y rechace los datos incorrectos
+sin cambiar los saldos. También se revisó el tiempo de respuesta y el manejo
+de entradas maliciosas. La base de datos del ejercicio es un diccionario en memoria.
 
-## Entorno y evidencia
+## Ejecución de las pruebas
 
 - Fecha de ejecución (Ecuador, UTC-5): {fecha}.
 - Python {platform.python_version()} en {platform.system()}.
-- Motor: pytest. Ejecución: `python ejecutar_suite.py`.
+- Las pruebas se ejecutaron con pytest mediante `python ejecutar_suite.py`.
 - Resultado: **{len(casos)} pruebas aprobadas, 0 fallos**.
 - Evidencias: [salida completa](evidencias/ejecucion.txt), [JUnit XML](evidencias/resultados.xml), [resumen JSON](evidencias/resumen.json).
 
@@ -65,23 +65,23 @@ Se ejecuta una simulación local en memoria, sin API HTTP, servidor ni base pers
 
 ## Rendimiento
 
-Se ejecutaron {carga['transacciones']} transferencias secuenciales de USD 10, alternando
-origen y destino sin reiniciar los saldos durante el ciclo. El cronómetro incluye
-validación, transferencia, generación de identificador y comprobación de respuesta.
+Se ejecutaron {carga['transacciones']} transferencias de $10, una después de otra.
+Se alternaron las cuentas para no agotar el saldo. El tiempo medido incluye
+la validación, la transferencia, el identificador y la comprobación de la respuesta.
 
 - Tiempo total: **{carga['tiempo_total_s']:.6f} s**.
 - Promedio: **{carga['promedio_ms']:.6f} ms por operación**.
 - Objetivo del Colab: promedio inferior a **1,0 ms**. Resultado: **cumplido**.
 - Identificadores distintos: {carga['ids_unicos']}; dinero conservado y saldos finales correctos.
 
-La medida corresponde a este equipo y ejecución; no es una garantía para red, concurrencia o producción.
+Este tiempo corresponde a la ejecución local. Puede cambiar en otro equipo o si se agrega una conexión a una base de datos externa.
 
-## Defectos observados en el código base y correcciones
+## Problemas encontrados y correcciones
 
-Los siguientes hallazgos se reprodujeron con las funciones originales del Colab docente.
-Las pruebas del proyecto comprueban que no reaparezcan en la versión corregida.
+Al probar las funciones originales del Colab se encontraron los siguientes problemas.
+La tabla muestra qué pasaba y qué prueba revisa la corrección.
 
-| ID | Severidad | Reproducción en la base | Comportamiento observado | Corrección y regresión |
+| ID | Severidad | Caso probado | Qué pasaba | Corrección y prueba |
 |---|---|---|---|---|
 | DEF-01 | Alta | Pago con `float("nan")` y código válido | Lanza un ValueError de conversión tardía, sin validar explícitamente el monto no finito | Rechazo temprano y mensaje de monto; `test_monto_invalido` |
 | DEF-02 | Media | Cuenta formada por tres espacios | Pago aprobado | Formato de cuenta estricto; `test_cuentas_invalidas` |
@@ -89,30 +89,31 @@ Las pruebas del proyecto comprueban que no reaparezcan en la versión corregida.
 | DEF-04 | Alta | `debitar_saldo("CTA-001", -10)` | El saldo sube de 500 a 510 | Validación en base de datos; `test_base_datos_rechaza_debito_negativo` |
 | DEF-05 | Alta | `procesar_pago(600, "CTA-001", codigo)` con saldo de 500 | Devuelve APROBADO sin consultar ni modificar el saldo | Transferencia integrada antes de aprobar; `test_rechazo_no_modifica_saldos` |
 
-Estado de los cinco hallazgos: **corregidos y cubiertos por pruebas de regresión**.
-Además se usa `Decimal` para dinero y se restablecen los saldos antes y después
-de cada prueba, evitando contaminación entre ejecuciones.
+Los cinco casos se corrigieron y tienen pruebas para revisar que el problema
+no vuelva a aparecer. También se usó `Decimal` para los montos y se reiniciaron
+los saldos entre pruebas para que sus resultados no dependan del orden.
 
 ## Seguridad
 
-Se eligió la alternativa de validación dinámica de entradas permitida en el PDF.
-`test_seguridad.py` verifica 7 entradas maliciosas en 4 campos: **28 casos**.
-Incluye patrones de inyección SQL, etiquetas de script, rutas, texto con apariencia
-de código Python, salto de línea y cadena extensa. Cada caso debe lanzar ValueError
-y conservar todos los saldos. Se rechazan entradas inválidas, sin ejecutarlas ni
-alterarlas para intentar aceptarlas. No se usa `eval`, SQL ni comandos con datos del usuario.
+Se usó la opción de probar entradas maliciosas que permite la guía.
+`test_seguridad.py` prueba 7 entradas en 4 campos, para un total de **28 casos**.
+Entre ellas hay texto parecido a inyección SQL, etiquetas de script, rutas,
+código Python, un salto de línea y una cadena larga.
 
-No se ejecutó Bandit: no se atribuyen resultados de análisis estático a estas pruebas.
-El código público `CODIGO_ECO2026` se conserva por compatibilidad conceptual con el
-taller: **no constituye autenticación real**. Tampoco se evalúan autorización,
-cifrado, persistencia o ataques a servicios externos.
+En todos los casos se comprueba que el programa lance `ValueError` y que los
+saldos sigan iguales. El texto recibido no se ejecuta como código.
+
+No se utilizó Bandit. Estas pruebas revisan las entradas del programa, no la
+seguridad de un servidor. El código `CODIGO_ECO2026` es el ejemplo público del
+taller y no sería suficiente para proteger pagos reales.
 
 ## Conclusión
 
-La versión evaluada cumple los casos definidos: pagos válidos, rechazos sin cambios
-de saldo, flujo completo, 500 operaciones bajo el objetivo docente y rechazo de
-entradas maliciosas. No quedan fallos abiertos en la suite ejecutada; esto no demuestra
-ausencia de todo defecto posible. El alcance es una simulación académica local.
+Todas las pruebas de esta ejecución pasaron. Los pagos válidos actualizan ambas
+cuentas y los pagos rechazados dejan los saldos iguales. La carga de 500 operaciones
+también cumplió el límite de tiempo del Colab. Estos resultados corresponden a
+los casos probados en la simulación; no significan que se hayan cubierto todos
+los errores posibles.
 '''
     (raiz / "INFORME_CALIDAD.md").write_text(reporte, encoding="utf-8")
     print(f"Informe generado: {len(casos)} pruebas aprobadas.")
