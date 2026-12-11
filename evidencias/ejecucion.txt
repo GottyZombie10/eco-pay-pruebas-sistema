@@ -1,0 +1,86 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- python
+cachedir: .pytest_cache
+rootdir: <proyecto>
+plugins: platformdirs-4.14.10
+collecting ... collected 74 items
+
+test_funcional.py::test_flujo_e2e_matricula PASSED
+test_funcional.py::test_flujo_rechazado[abc-CODIGO_ECO2026] PASSED
+test_funcional.py::test_flujo_rechazado[501-CODIGO_ECO2026] PASSED
+test_funcional.py::test_flujo_rechazado[50-] PASSED
+test_funcional.py::test_flujo_rechazado[0-CODIGO_ECO2026] PASSED
+test_integracion.py::test_integracion_pago_exitoso PASSED
+test_integracion.py::test_rechazo_no_modifica_saldos[501-CTA-001-CTA-002] PASSED
+test_integracion.py::test_rechazo_no_modifica_saldos[10-CTA-999-CTA-002] PASSED
+test_integracion.py::test_rechazo_no_modifica_saldos[10-CTA-001-CTA-999] PASSED
+test_integracion.py::test_rechazo_no_modifica_saldos[10-CTA-001-CTA-001] PASSED
+test_integracion.py::test_pago_con_saldo_exacto PASSED
+test_integracion.py::test_precision_decimal PASSED
+test_integracion.py::test_base_datos_rechaza_debito_negativo PASSED
+test_rendimiento.py::test_rendimiento_carga 
+CARGA_RESULTADO={"transacciones": 500, "ids_unicos": 500, "tiempo_total_s": 0.008336999999301042, "promedio_ms": 0.016673999998602085, "umbral_docente_ms": 1.0, "cumple_umbral": true, "saldo_conservado": true, "saldos_finales_correctos": true}
+PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[monto-' OR '1'='1] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[monto-CTA-001'; DROP TABLE cuentas;--] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[monto-<script>alert(1)</script>] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[monto-../../etc/passwd] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[monto-__import__('os').system('echo ataque')] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[monto-CTA-001\n] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[monto-entrada6] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[cuenta_origen-' OR '1'='1] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[cuenta_origen-CTA-001'; DROP TABLE cuentas;--] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[cuenta_origen-<script>alert(1)</script>] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[cuenta_origen-../../etc/passwd] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[cuenta_origen-__import__('os').system('echo ataque')] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[cuenta_origen-CTA-001\n] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[cuenta_origen-entrada6] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[cuenta_destino-' OR '1'='1] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[cuenta_destino-CTA-001'; DROP TABLE cuentas;--] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[cuenta_destino-<script>alert(1)</script>] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[cuenta_destino-../../etc/passwd] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[cuenta_destino-__import__('os').system('echo ataque')] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[cuenta_destino-CTA-001\n] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[cuenta_destino-entrada6] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[codigo_validacion-' OR '1'='1] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[codigo_validacion-CTA-001'; DROP TABLE cuentas;--] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[codigo_validacion-<script>alert(1)</script>] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[codigo_validacion-../../etc/passwd] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[codigo_validacion-__import__('os').system('echo ataque')] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[codigo_validacion-CTA-001\n] PASSED
+test_seguridad.py::test_entrada_maliciosa_rechazada_sin_mutacion[codigo_validacion-entrada6] PASSED
+test_unitario.py::test_pago_exitoso PASSED
+test_unitario.py::test_monto_invalido[0] PASSED
+test_unitario.py::test_monto_invalido[-50] PASSED
+test_unitario.py::test_monto_invalido[10000.01] PASSED
+test_unitario.py::test_monto_invalido[abc] PASSED
+test_unitario.py::test_monto_invalido[None] PASSED
+test_unitario.py::test_monto_invalido[True] PASSED
+test_unitario.py::test_monto_invalido[nan] PASSED
+test_unitario.py::test_monto_invalido[inf] PASSED
+test_unitario.py::test_monto_invalido[1.001] PASSED
+test_unitario.py::test_limites_validos[0.01] PASSED
+test_unitario.py::test_limites_validos[10000] PASSED
+test_unitario.py::test_limites_validos[150.25] PASSED
+test_unitario.py::test_limites_validos[monto3] PASSED
+test_unitario.py::test_cuentas_invalidas[origen-] PASSED
+test_unitario.py::test_cuentas_invalidas[origen-   ] PASSED
+test_unitario.py::test_cuentas_invalidas[origen-None] PASSED
+test_unitario.py::test_cuentas_invalidas[origen-123] PASSED
+test_unitario.py::test_cuentas_invalidas[origen-XYZ] PASSED
+test_unitario.py::test_cuentas_invalidas[destino-] PASSED
+test_unitario.py::test_cuentas_invalidas[destino-   ] PASSED
+test_unitario.py::test_cuentas_invalidas[destino-None] PASSED
+test_unitario.py::test_cuentas_invalidas[destino-123] PASSED
+test_unitario.py::test_cuentas_invalidas[destino-XYZ] PASSED
+test_unitario.py::test_codigo_invalido[] PASSED
+test_unitario.py::test_codigo_invalido[INCORRECTO] PASSED
+test_unitario.py::test_codigo_invalido[None] PASSED
+test_unitario.py::test_codigo_invalido[2026] PASSED
+test_unitario.py::test_no_permite_misma_cuenta PASSED
+test_unitario.py::test_identificadores_distintos PASSED
+test_verificacion.py::test_verificacion_parametros PASSED
+test_verificacion.py::test_verificacion_codigo_vacio PASSED
+
+- generated xml file: <proyecto>\evidencias\resultados.xml -
+============================= 74 passed in 0.28s ==============================

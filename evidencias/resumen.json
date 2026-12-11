@@ -1,0 +1,25 @@
+{
+  "fecha_ecuador": "2026-12-10T22:26:35-05:00",
+  "python": "3.12.16",
+  "sistema": "Windows",
+  "pruebas": 74,
+  "fallos": 0,
+  "categorias": {
+    "test_funcional": 5,
+    "test_integracion": 8,
+    "test_rendimiento": 1,
+    "test_seguridad": 28,
+    "test_unitario": 30,
+    "test_verificacion": 2
+  },
+  "rendimiento": {
+    "transacciones": 500,
+    "ids_unicos": 500,
+    "tiempo_total_s": 0.008336999999301042,
+    "promedio_ms": 0.016673999998602085,
+    "umbral_docente_ms": 1.0,
+    "cumple_umbral": true,
+    "saldo_conservado": true,
+    "saldos_finales_correctos": true
+  }
+}
